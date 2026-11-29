@@ -93,7 +93,7 @@
   const LADDER = [
     {
       id: "Q1", title: "Action presence", sub: ["null transition", "real latent"],
-      light: "null", note: "Linear probe. Null transition = two identical frames (no action).",
+      light: "null", note: "Linear probe, as in the paper's Fig. 1 (held-back samples of the 154 training games). Table 1 gives 45.1 / 48.7 / 65.6 for the pooled probe. Null transition = two identical frames.",
       a: [30.3, 30.4, 30.4], b: [45.3, 49.5, 66.5],
     },
     {

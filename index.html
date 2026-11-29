@@ -5,20 +5,22 @@
   <meta name="author" content="Alessio Colombo, May Lee, Elyanne Oey, Isabelle A. Kampono, Stipe Frkovic, Dheeraj Varghese, Cees G. M. Snoek">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Decodable, Not Transferable: Latent Actions Across Worlds</title>
-  <meta name="description" content="Latent action models carry action information, but the latent-to-action mapping does not transfer to unseen games. NeurIPS 2026 Workshop (PTA).">
+  <meta name="description" content="Latent action models carry action information, but the latent-to-action mapping transfers poorly to unseen games, mostly for nonlinear probes. NeurIPS 2026 Workshop (PTA).">
 
-  <!-- Social previews. After deploying, set og:url / og:image to absolute URLs. -->
+  <!-- Social previews (absolute URLs, as crawlers need). -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="Decodable, Not Transferable: Latent Actions Across Worlds">
-  <meta property="og:description" content="Action information in latent action models is decodable inside a known game, but a probe fitted on seen games does not transfer to unseen ones.">
-  <meta property="og:image" content="static/images/social.png">
+  <meta property="og:description" content="Action information in latent action models is decodable inside a known game, but a probe fitted on seen games transfers poorly to unseen ones, mostly for nonlinear probes.">
+  <meta property="og:url" content="https://sland0r.github.io/decodable-not-transferable/">
+  <meta property="og:image" content="https://sland0r.github.io/decodable-not-transferable/static/images/social.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://sland0r.github.io/decodable-not-transferable/static/images/social.png">
 
   <link rel="icon" href="static/images/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Silkscreen&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="static/css/style.css?v=2">
+  <link rel="stylesheet" href="static/css/style.css?v=5">
 </head>
 <body>
 
@@ -52,15 +54,17 @@
 
     <div class="authors">
       <span class="author">Alessio Colombo</span>
-      <span class="author">May Lee</span>
-      <span class="author">Elyanne Oey</span>
-      <span class="author">Isabelle A. Kampono</span>
+      <span class="author">May Lee<sup>∗</sup></span>
+      <span class="author">Elyanne Oey<sup>∗</sup></span>
+      <span class="author">Isabelle A. Kampono<sup>∗</sup></span>
       <span class="author">Stipe Frkovic</span>
       <span class="author">Dheeraj Varghese</span>
       <span class="author">Cees G. M. Snoek</span>
     </div>
     <div class="affils">
       <span>University of Amsterdam</span>
+      <span><sup>∗</sup>Equal contribution</span>
+      <span>Correspondence: <a href="mailto:alessio.colombo@student.uva.nl">alessio.colombo@student.uva.nl</a></span>
     </div>
 
     <div class="links">
@@ -68,7 +72,6 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></svg>
         Paper
       </a>
-      <!-- TODO: switch to the arXiv link once available -->
       <a class="btn" href="https://openreview.net/forum?id=xm1HUPnL4w" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="M8 8l8 8M16 8l-8 8"/></svg>
         OpenReview
@@ -92,8 +95,15 @@
   <div class="wrap">
     <div class="tldr">
       <span class="tag">TL;DR</span>
-      <p>Latent action models <strong>do</strong> carry action information, and a probe can read it out inside games it was trained on. But that mapping <strong>does not carry over to new games</strong>. The strongest action signal comes from a generic video tokenizer, not from either latent action model.</p>
+      <p>Latent action models <strong>do</strong> carry action information, and a probe can read it out inside games it was trained on. But that mapping <strong>transfers poorly to new games</strong>, mostly for nonlinear probes. The strongest within-game action signal comes from a generic video tokenizer, not from either latent action model.</p>
     </div>
+
+    <details class="more narrow abstract">
+      <summary>Abstract</summary>
+      <div class="more-body">
+        <p>Latent action models aim to make unlabeled video useful for learning controllable world models by inferring latent actions from visual transitions. For these latents to serve as reusable action representations, however, their semantics must remain consistent across changes in visual context and environment. We ask what action-related structure can be identified in pretrained latent action model representations, and whether this structure can support action prediction in known and unknown environments. We answer it as three nested questions: (i) how is action information (controller labels) encoded in the latents, (ii) is it decodable into actions inside a seen environment, and (iii) does the same decoder transfer to an environment never seen during probe fitting? We evaluate two recent latent action models, AdaWorld and Olaf-World, on a 193-game Stable Retro corpus and a subset of Open Pixels2Play. We find that action labels can be predicted from the latents, but the signal is weakly linearly separable and entangled with game-related variation. There is a substantial drop in action prediction performance on unseen environments compared to known environments, mostly for nonlinear probes. Moreover, a generic video tokenizer carries the strongest within-game action signal of any representation we test, suggesting that such decodability may reflect generic visual dynamics rather than an action-specific inductive bias of latent action models.</p>
+      </div>
+    </details>
 
     <figure class="figure teaser">
       <div class="chart-head">
@@ -122,7 +132,7 @@
       </div>
       <div class="stat">
         <div class="stat-num">1.18–1.38</div>
-        <div class="stat-label">entanglement ratio: changing the game moves a latent more than changing the action does</div>
+        <div class="stat-label">entanglement ratio on Retro: changing the game moves a latent more than changing the action does</div>
       </div>
     </div>
   </div>
@@ -135,6 +145,7 @@
       <div class="setup-text">
         <h2 class="section-title"><span class="kicker pixel">Setup</span>Are latent actions really primitives?</h2>
         <p>A latent action model squeezes the change between two frames into a small vector that stands in for the missing action. If these latents are true <em>action primitives</em>, <span class="chip chip-left">move left</span> should mean the same thing in every game.</p>
+        <p>Throughout, <em>action information</em> means information about the controller label of a transition: the button or key that was pressed.</p>
         <p>We freeze each encoder and train small <em>probes</em> on its latents to predict the action: linear (<span class="mono">MLP-0</span>) or an MLP with 1–2 hidden layers. To measure transfer, <strong>39 of the 193 games are held out entirely</strong>. As a control, <em>null transitions</em> (two identical frames) show how much accuracy comes from things other than the action.</p>
       </div>
       <figure class="figure figure-plain setup-fig">
@@ -203,16 +214,16 @@
       </div>
       <div class="stat">
         <div class="stat-num">4<span class="stat-unit">&nbsp;/&nbsp;32</span></div>
-        <div class="stat-label"><b>Latents describe the scene.</b> Four dimensions carry 99% of AdaWorld's variance (16 of 32 for Olaf-World). A real transition adds only two or three directions on top.</div>
+        <div class="stat-label"><b>Latents describe the scene.</b> On Retro, four dimensions carry 99% of AdaWorld's variance (16 of 32 for Olaf-World). A real transition adds only two or three directions on top.</div>
       </div>
       <div class="stat">
-        <div class="stat-num">F&nbsp;≤&nbsp;0.4</div>
+        <div class="stat-num">F&nbsp;&lt;&nbsp;0.41</div>
         <div class="stat-label"><b>No axis separates actions.</b> <em>F</em> is the Fisher score: between-class over within-class variance of the best single coordinate. <em>F</em>&nbsp;≫&nbsp;1 would mean a separating axis. Action centroids sit closer together (0.22–0.43) than two samples differing only in action (0.80–1.07).</div>
       </div>
     </div>
 
     <h3 class="sub">Is the action just hidden in superposition?</h3>
-    <p class="sub-lead">Maybe the information is there but spread over many dimensions. We trained top-<i>k</i> sparse autoencoders (SAEs) on the latents and looked for single features that select for actions, with game identity as a positive control.</p>
+    <p class="sub-lead">Maybe the information is there but spread over many dimensions. We trained top-<i>k</i> sparse autoencoders (SAEs) on the latents and looked for single features that select for actions, with game identity as a positive control. Results below are on Retro; on P2P the sweep is inconclusive, because a single "no key held" feature can lift every statistic at once.</p>
     <figure class="figure sae-fig">
       <img src="static/images/fig2_sae_fisher.webp" alt="Fisher discriminant along the SAE top-k sweep for AdaWorld and Olaf-World. Game Fisher (blue) climbs with k and passes its raw reference; action Fisher (red) stays near zero at every k." width="1800" height="666" loading="lazy">
       <figcaption><b>SAEs find features for games, not for actions.</b> Game Fisher (blue) rises past its raw-latent reference as <i>k</i> grows. Action Fisher (red) stays near zero at every <i>k</i> (peak 0.071), and linear action accuracy on the SAE codes is flat. There is little extra linearly recoverable action structure to find.</figcaption>
@@ -312,12 +323,12 @@
       <div class="chart-head">
         <div>
           <h3 class="chart-title">Accuracy from seen games to unseen games</h3>
-          <p class="chart-sub">One fitted probe per line. Hover for details.</p>
+          <p class="chart-sub">Retro, one fitted probe per line. Hover for details.</p>
         </div>
         <div class="legend" id="slope-legend"></div>
       </div>
       <div class="slopes" id="slopes" role="img" aria-label="Slope charts. Linear probe: AdaWorld 45.3 to 42.2, Olaf-World 49.5 to 45.0, VideoFlexTok 66.5 to 53.2. MLP-2 probe: AdaWorld 71.1 to 40.8, Olaf-World 74.5 to 41.3, VideoFlexTok 82.6 to 50.9."></div>
-      <figcaption>Changing the game moves a latent more than changing the action does (entanglement ratio 1.18–1.38). Grey band: majority baseline.</figcaption>
+      <figcaption>Changing the game moves a latent more than changing the action does on Retro (entanglement ratio 1.18–1.38). Grey band: majority baseline.</figcaption>
     </figure>
 
     <div class="findings">
@@ -332,14 +343,14 @@
         <span class="finding-n">2</span>
         <div>
           <h4>The failure is broad, not outliers</h4>
-          <p>Across the 39 held-out games the median is close to the mean and the distribution is not bimodal. The probe beats 85–95% of games' own majority class, so it carries some information, but it is no usable control signal.</p>
+          <p>Across the 39 held-out games the median is within 4 points of the mean, though the spread is wide (roughly 23–96% per game). The probe beats the majority class on 85–95% of games, so it carries some information, but its unseen-game accuracy stays far below its seen-game accuracy.</p>
         </div>
       </div>
       <div class="finding">
         <span class="finding-n">3</span>
         <div>
           <h4>Game dominates action</h4>
-          <p>Same-action-different-game latents are farther apart than same-game-different-action ones: entanglement ratio 1.18 / 1.34 / 1.38 for AdaWorld / Olaf-World / VideoFlexTok.</p>
+          <p>Same-action-different-game latents are farther apart than same-game-different-action ones: entanglement ratio on Retro 1.18 / 1.34 / 1.38 for AdaWorld / Olaf-World / VideoFlexTok. On P2P it is 1.00 and 0.93 for the two LAMs: a P2P action looks broadly alike across games, while Retro controls drive different sprites, physics and scrolling in each title.</p>
         </div>
       </div>
     </div>
@@ -356,7 +367,7 @@
       <article class="take">
         <span class="take-n pixel">01</span>
         <h4>The atomic-action hypothesis holds within an environment, not across environments</h4>
-        <p>All three representations contain an action signal (Q1), decodable wherever the probe has seen the environment (Q2). A single fitted latent-to-action mapping does not carry over to a new one (Q3). Action information is environment-specific.</p>
+        <p>All three representations contain an action signal (Q1), decodable wherever the probe has seen the environment (Q2). A single fitted latent-to-action mapping carries over poorly to a new one (Q3), most for nonlinear probes. Decodable action information is environment-specific.</p>
       </article>
       <article class="take">
         <span class="take-n pixel">02</span>
@@ -371,7 +382,7 @@
       <article class="take">
         <span class="take-n pixel">04</span>
         <h4>The best action reader isn't a LAM</h4>
-        <p>VideoFlexTok has no action objective, yet decodes Retro actions best at every probe depth. Objective, width, input window and data are confounded, so we report it as an observation. A natural next step: use its latents as a LAM's alignment target.</p>
+        <p>VideoFlexTok has no action objective, yet decodes Retro actions best at every probe depth. This suggests decodability may reflect generic visual dynamics rather than an action-specific inductive bias. Objective, width, input window and data are confounded, and a width-only control (truncating tokens) narrows the gap, so we report it as an observation. A natural next step: use its latents as a LAM's alignment target.</p>
       </article>
     </div>
 
@@ -382,6 +393,7 @@
           <li>Only two closely related LAMs (AdaWorld, Olaf-World), so conclusions are specific to them.</li>
           <li>Video games only; whether this holds in other domains such as robotics is open.</li>
           <li>A label like <i>jump</i> does not always produce the same visual transition across or within games, so each class mixes visual effects.</li>
+          <li>Our Retro controller holds one action for 4 frames after 16 idle frames, so the action and its visual effect are correlated by design. Null pairs remove the transition but do not separate the action from its visual consequence: a probe may be reading the visual change rather than an action code.</li>
           <li>Default frame pairs use action-dependent spacing. The drop persists under a fixed-spacing control, but that control changes which pairs are evaluated.</li>
         </ul>
       </div>
@@ -393,7 +405,6 @@
 <section class="section" id="citation">
   <div class="wrap narrow">
     <h2 class="section-title"><span class="kicker pixel">Cite</span>BibTeX</h2>
-    <!-- TODO: add the arXiv id once available -->
     <div class="bibtex">
       <button class="copy" id="copy-bib" type="button" aria-label="Copy BibTeX">
         <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg>
@@ -422,11 +433,12 @@
       Data: <a href="https://github.com/Farama-Foundation/stable-retro" target="_blank" rel="noopener">Stable Retro</a>,
       <a href="https://arxiv.org/abs/2601.04575" target="_blank" rel="noopener">Open Pixels2Play</a>.
     </p>
+    <p class="muted">Cees G. M. Snoek is (partially) funded by the Horizon Europe project ELLIOT (GA No. 101214398). We thank SURF for providing access to the Dutch national supercomputer Snellius, which was used for the experiments.</p>
     <p class="muted">This page is licensed under <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. Feel free to reuse its source; please link back.</p>
   </div>
 </footer>
 
 <div class="tooltip" id="tooltip" role="tooltip" hidden></div>
-<script src="static/js/main.js?v=2"></script>
+<script src="static/js/main.js?v=3"></script>
 </body>
 </html>

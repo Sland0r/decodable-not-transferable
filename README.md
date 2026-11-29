@@ -19,14 +19,12 @@ python3 -m http.server 8000
 
 The `.nojekyll` file makes GitHub serve the files as they are.
 
-## Before going public: TODO
+## Open items
 
-Search `index.html` for `TODO`:
-
-- [x] **Authors and affiliations** (hero) and the **BibTeX** author list.
-- [ ] **arXiv** and **Code** buttons: set the `href` and remove the `is-soon` class and the `<span class="soon">` badge.
-- [x] **Paper PDF**: `static/paper.pdf` is the PTA camera-ready version.
-- [ ] **Social preview**: after deploying, change `og:image` to an absolute URL (e.g. `https://…/static/images/social.png`) and add `og:url`.
+- [ ] **arXiv** button and BibTeX `eprint`: add once the paper is on arXiv (the Paper, OpenReview and Code buttons are live).
+- [x] **Authors, affiliations, equal-contribution marks, correspondence, acknowledgments**.
+- [x] **Paper PDF**: `static/paper.pdf` is the PTA camera-ready version (23 pages).
+- [x] **Social preview**: `og:url` and `og:image` use absolute GitHub Pages URLs.
 
 ## Where things live
 
