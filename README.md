@@ -21,7 +21,7 @@ The `.nojekyll` file makes GitHub serve the files as they are.
 
 ## Open items
 
-- [x] **arXiv** button and BibTeX `eprint`: [arXiv:2612.06101](https://arxiv.org/abs/2612.06101) (the Paper, arXiv, OpenReview and Code buttons are live).
+- [x] **arXiv** button and BibTeX `eprint`: [arXiv:2612.06101](https://arxiv.org/abs/2612.06101) (the Paper, arXiv and Code buttons are live).
 - [x] **Authors, affiliations, equal-contribution marks, correspondence, acknowledgments**.
 - [x] **Paper PDF**: `static/paper.pdf` is the PTA camera-ready version (23 pages).
 - [x] **Social preview**: `og:url` and `og:image` use absolute GitHub Pages URLs.
